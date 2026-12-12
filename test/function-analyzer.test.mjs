@@ -42,10 +42,10 @@ test("degrees mode for the trig functions", () => {
 
 test("refusals explain what to do", () => {
   assert.equal(F.compile("sin x").ok, false, "brackets are required");
-  assert.match(F.compile("sin x").reason, /brackets/);
+  assert.match(F.compile("sin x").reason, /بأقواس/);
   assert.equal(F.compile("x +").ok, false);
   assert.equal(F.compile("").ok, false);
-  assert.match(F.compile("banana").reason, /Unknown name/);
+  assert.match(F.compile("banana").reason, /اسم غير معروف/);
   assert.equal(F.compile("x)").ok, false);
   assert.equal(F.compile("2 @ 3").ok, false);
 });
