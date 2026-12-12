@@ -25,24 +25,24 @@
       var c = s[i];
       if (/[0-9.]/.test(c)) {
         var m = /^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/.exec(s.slice(i));
-        if (!m) throw new Error('رقم غير سليم قرب "' + s.slice(i, i + 6) + '"');
+        if (!m) throw new Error('Bad number near "' + s.slice(i, i + 6) + '"');
         t.push({ k: 'n', v: Number(m[0]) }); i += m[0].length;
       } else if (/[a-zA-Z]/.test(c)) {
         var w = /^[a-zA-Z]+/.exec(s.slice(i))[0]; i += w.length;
         var parts = splitWord(w.toLowerCase());
-        if (!parts) throw new Error('اسم غير معروف "' + w + '". استخدم x أو pi أو e أو sin cos tan asin acos atan sqrt abs exp ln log floor ceil.');
+        if (!parts) throw new Error('Unknown name "' + w + '". Use x, pi, e, or sin cos tan asin acos atan sqrt abs exp ln log floor ceil.');
         parts.forEach(function (pt) { t.push({ k: 'id', v: pt }); });
       } else if ('+-*/^(),'.indexOf(c) >= 0) { t.push({ k: c }); i++; }
-      else throw new Error('حرف غير متوقع "' + c + '"');
+      else throw new Error('Unexpected character "' + c + '"');
     }
     return t;
   }
   // grammar: expr = term (('+'|'-') term)* ; term = unary (('*'|'/'|implicit) unary)* ; unary = '-' unary | power ; power = atom ('^' unary)?
   function parse(src) {
     var t = tokenize(src), p = 0;
-    if (!t.length) throw new Error('اكتب دالة في x زي x^2 - 3x + 1.');
+    if (!t.length) throw new Error('Type a function of x, like x^2 - 3x + 1.');
     function peek() { return t[p]; }
-    function eat(k) { if (!peek() || peek().k !== k) throw new Error('المتوقع "' + k + '"'); return t[p++]; }
+    function eat(k) { if (!peek() || peek().k !== k) throw new Error('Expected "' + k + '"'); return t[p++]; }
     function expr() { var l = term(); while (peek() && (peek().k === '+' || peek().k === '-')) { var op = t[p++].k, r = term(); l = { op: op, l: l, r: r }; } return l; }
     function startsAtom() { var q = peek(); return q && (q.k === 'n' || q.k === 'id' || q.k === '('); }
     function term() {
@@ -59,7 +59,7 @@
     function power() { var b = atom(); if (peek() && peek().k === '^') { p++; return { op: '^', l: b, r: unary() }; } return b; }
     function atom() {
       var q = peek();
-      if (!q) throw new Error('التعبير خلص بدري.');
+      if (!q) throw new Error('The expression ends too early.');
       if (q.k === 'n') { p++; return { num: q.v }; }
       if (q.k === '(') { p++; var e = expr(); eat(')'); return e; }
       if (q.k === 'id') {
@@ -68,15 +68,15 @@
         if (q.v === 'pi') return { num: Math.PI };
         if (q.v === 'e') return { num: Math.E };
         if (FUNCS[q.v]) {
-          if (!peek() || peek().k !== '(') throw new Error('اكتب ' + q.v + '(...) بأقواس.');
+          if (!peek() || peek().k !== '(') throw new Error('Write ' + q.v + '(...) with brackets.');
           p++; var a = expr(); eat(')'); return { fn: q.v, a: a };
         }
-        throw new Error('اسم غير معروف "' + q.v + '". استخدم x أو pi أو e أو sin cos tan asin acos atan sqrt abs exp ln log floor ceil.');
+        throw new Error('Unknown name "' + q.v + '". Use x, pi, e, or sin cos tan asin acos atan sqrt abs exp ln log floor ceil.');
       }
-      throw new Error('غير متوقع "' + q.k + '"');
+      throw new Error('Unexpected "' + q.k + '"');
     }
     var tree = expr();
-    if (p < t.length) throw new Error('غير متوقع "' + t[p].k + (t[p].v !== undefined ? t[p].v : '') + '" بعد التعبير.');
+    if (p < t.length) throw new Error('Unexpected "' + t[p].k + (t[p].v !== undefined ? t[p].v : '') + '" after the expression.');
     return tree;
   }
   function ev(n, x, mode) {
