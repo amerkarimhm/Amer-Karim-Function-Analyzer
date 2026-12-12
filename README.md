@@ -5,7 +5,7 @@ tangent line at a point, the area under it, its roots in an interval, and its
 limit at a point. Built for the Thanawiya calculus work, where the graph is the
 answer and the numbers have to agree with it.
 
-Live page: <https://amerkarim114-hab.github.io/Amer-Karim-Function-Analyzer/>
+Live page: <https://amerkarimhm.github.io/Amer-Karim-Function-Analyzer/>
 
 ## What you can type
 
@@ -38,7 +38,7 @@ exact integrals `x^2` on 0 to 3, `sin` on 0 to pi and `x^3` on 0 to 1, roots of
 ## Run it
 
 ```sh
-git clone https://github.com/amerkarim114-hab/Amer-Karim-Function-Analyzer.git
+git clone https://github.com/amerkarimhm/Amer-Karim-Function-Analyzer.git
 cd Amer-Karim-Function-Analyzer
 node --test        # 12 tests, Node 18 or newer
 ```
