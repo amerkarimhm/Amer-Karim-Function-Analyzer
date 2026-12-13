@@ -57,3 +57,5 @@ Open `index.html` in a browser for the page. No build step, no network calls.
 MIT. See `LICENSE`.
 
 Built by Amer Karim.
+
+الصفحة عربية بالكامل: العنوان والبطاقات الست والتلميحات وجداول النتائج ورسائل الرفض، مع عزل الأرقام والتعبيرات في اتجاه من اليسار إلى اليمين.

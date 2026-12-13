@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amer Karim — Function Analyzer</title>
+<title>محلل الدوال — Amer Karim</title>
 <style>
 :root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.7 "Segoe UI","Tahoma","Noto Naskh Arabic",system-ui,-apple-system,Roboto,sans-serif}
 header{padding:26px 20px 8px;max-width:920px;margin:0 auto}
 h1{font-size:22px;margin:0 0 6px}
 header p{color:var(--dim);margin:0;font-size:14px}
@@ -17,13 +17,15 @@ main{max-width:920px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
 .hint{color:var(--dim);font-size:13px;margin:0 0 12px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px}
 label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
-input,select{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:130px}
+input,select{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:130px;direction:ltr;unicode-bidi:isolate;text-align:left}
 input.wide{width:220px}
 button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
 .out{margin-top:12px;font-size:15px}
 .out table{border-collapse:collapse;width:100%}
 .out td{padding:5px 8px;border-bottom:1px solid var(--line)}
 .out td:first-child{color:var(--dim);width:42%}
+.out td:last-child{direction:ltr;unicode-bidi:isolate;text-align:right}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .err{color:#ff8a8a}
 footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
 canvas{width:100%;max-width:840px;background:#0d1017;border:1px solid #2a2f3d;border-radius:10px;display:block;margin-top:12px}
@@ -31,74 +33,74 @@ canvas{width:100%;max-width:840px;background:#0d1017;border:1px solid #2a2f3d;bo
 </head>
 <body>
 <header>
-  <h1>Function Analyzer</h1>
-  <p>Type any function of x and get a value table, the slope and tangent line, the area under it, its roots, a limit, and a graph. Angles can be in radians or degrees. Built for Thanawiya calculus by Amer Karim.</p>
+  <h1>محلل الدوال</h1>
+  <p>اكتب أي دالة في x واحصل على جدول قيم، والميل ومعادلة المماس، والمساحة تحتها، وجذورها، ونهاية، ورسم بياني. والزوايا بالراديان أو بالدرجات. إعداد المهندس عامر كريم لتفاضل الثانوية العامة.</p>
 </header>
 <main>
   <section class="card">
-    <h2>1. Your function</h2>
-    <p class="hint">Used by every section below. Write 2x, x^2, sin(x), (x+1)/(x-1).</p>
+    <h2>١. الدالة</h2>
+    <p class="hint">تُستخدم في كل البطاقات أدناه. اكتب <span class="ltr">2x</span> أو <span class="ltr">x^2</span> أو <span class="ltr">sin(x)</span> أو <span class="ltr">(x+1)/(x-1)</span>.</p>
     <div class="row">
       <label>f(x) =<input id="fx" class="wide" type="text" value="x^3 - 3x + 1"></label>
-      <label>Table from<input id="ta" type="number" value="-2" step="any"></label>
-      <label>to<input id="tb" type="number" value="2" step="any"></label>
-      <label>Steps<input id="tn" type="number" value="8" step="any"></label>
-      <label>Angles<select id="fm"><option value="rad">radians</option><option value="deg">degrees</option></select></label>
-      <button id="btnTable">Value table</button>
+      <label>الجدول من<input id="ta" type="number" value="-2" step="any"></label>
+      <label>إلى<input id="tb" type="number" value="2" step="any"></label>
+      <label>عدد الخطوات<input id="tn" type="number" value="8" step="any"></label>
+      <label>الزوايا<select id="fm"><option value="rad">راديان</option><option value="deg">درجات</option></select></label>
+      <button id="btnTable">جدول القيم</button>
     </div>
     <div class="out" id="outTable"></div>
   </section>
   <section class="card">
-    <h2>2. Slope and tangent line</h2>
-    <p class="hint">Slope of the curve at one point and the tangent line there.</p>
+    <h2>٢. الميل والمماس</h2>
+    <p class="hint">ميل المنحنى عند نقطة واحدة، والمماس عندها.</p>
     <div class="row">
       <label>x<input id="dx" type="number" value="2" step="any"></label>
-      <button id="btnDeriv">Slope and tangent</button>
+      <button id="btnDeriv">الميل والمماس</button>
     </div>
     <div class="out" id="outDeriv"></div>
   </section>
   <section class="card">
-    <h2>3. Area under the curve</h2>
-    <p class="hint">Definite integral between two limits.</p>
+    <h2>٣. المساحة تحت المنحنى</h2>
+    <p class="hint">التكامل المحدود بين حدين.</p>
     <div class="row">
-      <label>From<input id="ia" type="number" value="0" step="any"></label>
-      <label>To<input id="ib" type="number" value="3" step="any"></label>
-      <button id="btnInt">Integrate</button>
+      <label>من<input id="ia" type="number" value="0" step="any"></label>
+      <label>إلى<input id="ib" type="number" value="3" step="any"></label>
+      <button id="btnInt">احسب التكامل</button>
     </div>
     <div class="out" id="outInt"></div>
   </section>
   <section class="card">
-    <h2>4. Roots</h2>
-    <p class="hint">Where the function crosses zero in an interval.</p>
+    <h2>٤. الجذور</h2>
+    <p class="hint">حيث تقطع الدالة الصفر داخل فترة.</p>
     <div class="row">
-      <label>From<input id="ra" type="number" value="-3" step="any"></label>
-      <label>To<input id="rb" type="number" value="3" step="any"></label>
-      <button id="btnRoots">Find roots</button>
+      <label>من<input id="ra" type="number" value="-3" step="any"></label>
+      <label>إلى<input id="rb" type="number" value="3" step="any"></label>
+      <button id="btnRoots">ابحث عن الجذور</button>
     </div>
     <div class="out" id="outRoots"></div>
   </section>
   <section class="card">
-    <h2>5. Limit</h2>
-    <p class="hint">What f(x) approaches as x gets close to a point from each side.</p>
+    <h2>٥. النهاية</h2>
+    <p class="hint">ما تقترب منه <span class="ltr">f(x)</span> عندما يقترب <span class="ltr">x</span> من نقطة، من كل جهة.</p>
     <div class="row">
-      <label>x →<input id="la" type="number" value="0" step="any"></label>
-      <button id="btnLimit">Find the limit</button>
+      <label>x ←<input id="la" type="number" value="0" step="any"></label>
+      <button id="btnLimit">احسب النهاية</button>
     </div>
     <div class="out" id="outLimit"></div>
   </section>
   <section class="card">
-    <h2>6. Graph</h2>
-    <p class="hint">Draws f on an interval.</p>
+    <h2>٦. الرسم</h2>
+    <p class="hint">يرسم الدالة على فترة.</p>
     <div class="row">
-      <label>From<input id="pa" type="number" value="-3" step="any"></label>
-      <label>To<input id="pb" type="number" value="3" step="any"></label>
-      <button id="btnPlot">Draw graph</button>
+      <label>من<input id="pa" type="number" value="-3" step="any"></label>
+      <label>إلى<input id="pb" type="number" value="3" step="any"></label>
+      <button id="btnPlot">ارسم</button>
     </div>
     <canvas id="cv" width="840" height="400"></canvas>
     <div class="out" id="outPlot"></div>
   </section>
 </main>
-<footer>Amer Karim · function analyzer · use x, pi, e, + - * / ^, and sin cos tan asin acos atan sqrt abs exp ln log. Example: x^2 - 3x + 1 or sin(x)/x.</footer>
+<footer>المهندس عامر كريم · Amer Karim · محلل الدوال · استخدم x و pi و e والعمليات + - * / ^ والدوال sin cos tan asin acos atan sqrt abs exp ln log. مثال: <span class="ltr">x^2 - 3x + 1</span> أو <span class="ltr">sin(x)/x</span>.</footer>
 <script src="lib.js"></script>
 <script>
 function $(id){ return document.getElementById(id); }
@@ -109,6 +111,7 @@ function fmt(v, dp){
   if (Object.is(r, -0)) r = 0;
   return String(r);
 }
+function ltr(v){ return '<span class="ltr">' + v + '</span>'; }
 function table(el, pairs){
   var h = '<table>';
   for (var i = 0; i < pairs.length; i++) h += '<tr><td>' + pairs[i][0] + '</td><td>' + pairs[i][1] + '</td></tr>';
@@ -125,51 +128,66 @@ $('btnTable').onclick = function(){
   var c = getF(); if (!show('outTable', c)) return;
   var a = num('ta'), b = num('tb'), n = num('tn');
   var t = FuncLib.table(c.f, a, b, n);
-  if (!t) { fail($('outTable'), 'Give a start, an end, and a number of steps from 1 to 200.'); return; }
-  var h = '<table><tr><td>x</td><td>f(x)</td></tr>';
-  for (var i = 0; i < t.length; i++) h += '<tr><td>' + fmt(t[i].x, 6) + '</td><td>' + (isFinite(t[i].y) ? fmt(t[i].y, 6) : 'undefined') + '</td></tr>';
+  if (!t) { fail($('outTable'), 'أعط بداية ونهاية وعدد خطوات من 1 إلى 200.'); return; }
+  var h = '<table><tr><td>' + ltr('x') + '</td><td>' + ltr('f(x)') + '</td></tr>';
+  for (var i = 0; i < t.length; i++) h += '<tr><td>' + ltr(fmt(t[i].x, 6)) + '</td><td>' + (isFinite(t[i].y) ? ltr(fmt(t[i].y, 6)) : 'غير معرّفة') + '</td></tr>';
   $('outTable').innerHTML = h + '</table>';
 };
 $('btnDeriv').onclick = function(){
   var c = getF(); if (!show('outDeriv', c)) return;
   var x0 = num('dx');
-  if (!isFinite(x0)) { fail($('outDeriv'), 'Enter x as a number.'); return; }
+  if (!isFinite(x0)) { fail($('outDeriv'), 'اكتب x كعدد.'); return; }
   var t = FuncLib.tangent(c.f, x0);
-  if (!t) { fail($('outDeriv'), 'The function or its slope is undefined at x = ' + x0 + '.'); return; }
-  table($('outDeriv'), [['f(' + fmt(x0) + ')', fmt(t.y0, 6)], ['Slope f′(' + fmt(x0) + ')', fmt(t.m, 6)], ['Tangent line', FuncLib.lineText(t.m, t.b)], ['Method', 'central difference with Richardson extrapolation, accurate to about 7 digits']]);
+  if (!t) { fail($('outDeriv'), 'الدالة أو ميلها غير معرّفة عند هذه النقطة.'); return; }
+  table($('outDeriv'), [
+    ['قيمة ' + ltr('f(' + fmt(x0) + ')'), ltr(fmt(t.y0, 6))],
+    ['الميل ' + ltr('f′(' + fmt(x0) + ')'), ltr(fmt(t.m, 6))],
+    ['معادلة المماس', ltr(FuncLib.lineText(t.m, t.b))],
+    ['الطريقة', 'فرق مركزي مع استقراء ريتشاردسون، دقيق إلى نحو ' + ltr('7') + ' أرقام']
+  ]);
 };
 $('btnInt').onclick = function(){
   var c = getF(); if (!show('outInt', c)) return;
   var a = num('ia'), b = num('ib');
-  if (!isFinite(a) || !isFinite(b)) { fail($('outInt'), 'Enter both limits as numbers.'); return; }
+  if (!isFinite(a) || !isFinite(b)) { fail($('outInt'), 'اكتب الحدين كعددين.'); return; }
   var v = FuncLib.simpson(c.f, a, b, 2000);
-  if (!isFinite(v)) { fail($('outInt'), 'The function is undefined somewhere between the limits, so the area cannot be found.'); return; }
-  table($('outInt'), [['Integral from ' + fmt(a) + ' to ' + fmt(b), fmt(v, 6)], ['Method', "Simpson's rule with 2000 strips"]]);
+  if (!isFinite(v)) { fail($('outInt'), 'الدالة غير معرّفة في مكان بين الحدين، فلا يمكن حساب المساحة.'); return; }
+  table($('outInt'), [
+    ['التكامل من ' + ltr(fmt(a)) + ' إلى ' + ltr(fmt(b)), ltr(fmt(v, 6))],
+    ['الطريقة', 'قاعدة سمبسون بـ' + ltr('2000') + ' شريحة']
+  ]);
 };
 $('btnRoots').onclick = function(){
   var c = getF(); if (!show('outRoots', c)) return;
   var a = num('ra'), b = num('rb');
-  if (!isFinite(a) || !isFinite(b) || a >= b) { fail($('outRoots'), 'Give a start below the end.'); return; }
+  if (!isFinite(a) || !isFinite(b) || a >= b) { fail($('outRoots'), 'اجعل البداية أقل من النهاية.'); return; }
   var r = FuncLib.roots(c.f, a, b);
-  table($('outRoots'), [['Interval', '[' + fmt(a) + ', ' + fmt(b) + ']'], ['Roots found', r.length ? r.map(function (v) { return fmt(v, 6); }).join(' ; ') : 'none (a root that only touches zero without crossing can be missed)']]);
+  table($('outRoots'), [
+    ['الفترة', ltr('[' + fmt(a) + ', ' + fmt(b) + ']')],
+    ['الجذور الموجودة', r.length ? ltr(r.map(function (v) { return fmt(v, 6); }).join(' ; ')) : 'لا يوجد (الجذر الذي يلامس الصفر دون أن يقطعه قد يفوت)']
+  ]);
 };
 $('btnLimit').onclick = function(){
   var c = getF(); if (!show('outLimit', c)) return;
   var a = num('la');
-  if (!isFinite(a)) { fail($('outLimit'), 'Enter the point as a number.'); return; }
+  if (!isFinite(a)) { fail($('outLimit'), 'اكتب النقطة كعدد.'); return; }
   var l = FuncLib.limit(c.f, a);
-  function d(s){ return s.kind === 'value' ? fmt(s.v, 5) : (s.kind === '+inf' ? 'goes to +∞' : (s.kind === '-inf' ? 'goes to −∞' : 'no settled value')); }
-  table($('outLimit'), [['From the left', d(l.left)], ['From the right', d(l.right)], ['Limit', l.exists ? fmt(l.value, 5) : 'does not exist (the two sides disagree or do not settle)']]);
+  function d(s){ return s.kind === 'value' ? ltr(fmt(s.v, 5)) : (s.kind === '+inf' ? 'تزيد بلا حد' : (s.kind === '-inf' ? 'تقل بلا حد' : 'لا تستقر على قيمة')); }
+  table($('outLimit'), [
+    ['من اليسار', d(l.left)],
+    ['من اليمين', d(l.right)],
+    ['النهاية', l.exists ? ltr(fmt(l.value, 5)) : 'غير موجودة (الجهتان تختلفان أو لا تستقران)']
+  ]);
 };
 $('btnPlot').onclick = function(){
   var c = getF(); if (!show('outPlot', c)) return;
   var a = num('pa'), b = num('pb');
-  if (!isFinite(a) || !isFinite(b) || a >= b) { fail($('outPlot'), 'Give a start below the end.'); return; }
+  if (!isFinite(a) || !isFinite(b) || a >= b) { fail($('outPlot'), 'اجعل البداية أقل من النهاية.'); return; }
   var cv = $('cv'), ctx = cv.getContext ? cv.getContext('2d') : null;
-  if (!ctx) { fail($('outPlot'), 'This browser cannot draw the canvas.'); return; }
+  if (!ctx) { fail($('outPlot'), 'هذا المتصفح لا يستطيع الرسم على اللوحة.'); return; }
   var W = cv.width, H = cv.height, pad = 40, n = 400, ys = [], lo = Infinity, hi = -Infinity, i;
   for (i = 0; i <= n; i++) { var y = c.f(a + (b - a) * i / n); ys.push(y); if (isFinite(y) && Math.abs(y) < 1e9) { if (y < lo) lo = y; if (y > hi) hi = y; } }
-  if (!isFinite(lo)) { fail($('outPlot'), 'The function has no values on this interval.'); return; }
+  if (!isFinite(lo)) { fail($('outPlot'), 'ليس للدالة قيم على هذه الفترة.'); return; }
   if (hi - lo < 1e-9) { hi += 1; lo -= 1; }
   var padY = (hi - lo) * 0.08; lo -= padY; hi += padY;
   function px(x){ return pad + (x - a) / (b - a) * (W - 2 * pad); }
@@ -188,7 +206,11 @@ $('btnPlot').onclick = function(){
     if (!pen) { ctx.moveTo(X, Y); pen = true; } else ctx.lineTo(X, Y);
   }
   ctx.stroke();
-  table($('outPlot'), [['Drawn on', '[' + fmt(a) + ', ' + fmt(b) + ']'], ['Smallest and largest value shown', fmt(lo + padY, 4) + ' and ' + fmt(hi - padY, 4)]]);
+  table($('outPlot'), [
+    ['مرسومة على', ltr('[' + fmt(a) + ', ' + fmt(b) + ']')],
+    ['أصغر قيمة معروضة', ltr(fmt(lo + padY, 4))],
+    ['أكبر قيمة معروضة', ltr(fmt(hi - padY, 4))]
+  ]);
 };
 
 </script>
